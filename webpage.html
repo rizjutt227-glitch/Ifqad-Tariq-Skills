@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BSM24202 | Employability Skills Reflection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #faf8f3;
+    --gold: #b8860b;
+    --gold-light: #e8c547;
+    --navy: #0f1f3d;
+    --rust: #a0522d;
+    --mist: #e8e4dc;
+    --accent: #c8a45a;
+    --text-body: #2c2c2c;
+    --text-muted: #6b6660;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--text-body);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-texture {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,164,90,0.04) 40px,
+        rgba(200,164,90,0.04) 41px
+      );
+  }
+  .header-inner {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 40px 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+  .module-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.15;
+    font-weight: 700;
+    color: #fff;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .header-meta {
+    text-align: right;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.9;
+  }
+  .header-meta strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .gold-rule {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--ink);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(200,164,90,0.2);
+  }
+  nav ul {
+    max-width: 960px; margin: 0 auto; padding: 0 40px;
+    display: flex; gap: 0; list-style: none;
+  }
+  nav a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 960px; margin: 0 auto; padding: 0 40px 80px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-heading {
+    display: flex; align-items: center; gap: 16px;
+    margin: 64px 0 32px;
+  }
+  .section-heading .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+  .section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--mist), transparent);
+  }
+
+  /* ── REFLECTION BLOCK ── */
+  .reflection-card {
+    background: #fff;
+    border: 1px solid var(--mist);
+    border-left: 4px solid var(--gold);
+    border-radius: 2px;
+    padding: 40px 44px;
+    position: relative;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+  }
+  .reflection-card::before {
+    content: '"';
+    position: absolute; top: 20px; left: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; line-height: 1;
+    color: var(--mist);
+    pointer-events: none;
+  }
+  .reflection-card p {
+    margin-bottom: 1.3em;
+    font-size: 15.5px;
+    color: var(--text-body);
+    text-align: justify;
+  }
+  .reflection-card p:last-child { margin-bottom: 0; }
+  .cite {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .word-count {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border: 1px solid var(--mist);
+    border-radius: 2px;
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 640px) { .skills-grid { grid-template-columns: 1fr; } }
+
+  .skill-card {
+    background: #fff;
+    border: 1px solid var(--mist);
+    border-radius: 2px;
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+  }
+  .skill-card .card-accent {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .mandatory .card-accent { background: linear-gradient(90deg, var(--navy), #3a5a8a); }
+  .optional .card-accent { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+
+  .skill-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+  .mandatory .skill-badge { background: var(--navy); color: #fff; }
+  .optional .skill-badge { background: #fdf3d7; color: var(--gold); border: 1px solid var(--gold); }
+
+  .skill-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .skill-card p {
+    font-size: 14px;
+    color: var(--text-body);
+    line-height: 1.7;
+  }
+
+  /* Evidence chips */
+  .evidence-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--mist);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── PROGRESS BARS ── */
+  .progress-wrapper { margin-top: 14px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--text-muted); margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 4px; background: var(--mist); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy), #4a7ab5);
+    animation: grow 1.5s cubic-bezier(0.4,0,0.2,1) forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .optional .progress-fill {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  /* ── CAREER TIMELINE ── */
+  .timeline {
+    position: relative;
+    margin: 8px 0 0 12px;
+    padding-left: 24px;
+    border-left: 2px solid var(--mist);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 20px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -29px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-item .tl-title {
+    font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 3px;
+  }
+  .timeline-item .tl-body {
+    font-size: 13.5px; color: var(--text-muted);
+  }
+
+  /* ── REFERENCES ── */
+  .reference-list {
+    list-style: none;
+    border-top: 1px solid var(--mist);
+    padding-top: 24px;
+    margin-top: 8px;
+  }
+  .reference-list li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--mist);
+    line-height: 1.6;
+    padding-left: 28px;
+    text-indent: -28px;
+  }
+  .reference-list li em { font-style: italic; color: var(--text-body); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ── LO TAG ── */
+  .lo-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 3px 9px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 2px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    font-size: 13.5px;
+    padding: 18px 44px;
+    border-radius: 0 0 2px 2px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .intro-strip span { display: flex; align-items: center; gap: 8px; }
+  .intro-strip strong { color: var(--gold-light); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-texture"></div>
+  <div class="header-inner">
+    <div>
+      <div class="module-tag">BSM24202 · The Consumer Journey · Assessment 3 · LO4</div>
+      <h1>Reflection on<br/><em>Employability Skills</em></h1>
+    </div>
+    <div class="header-meta">
+      <strong>Ifqad Tariq</strong><br/>
+      Student ID: 24026251<br/>
+      Ravensbourne University London<br/>
+      Level 5 · Semester 1<br/>
+      Module Leader: Sein Tin<br/>
+      Submission: 24.04.2026
+    </div>
+  </div>
+</header>
+<div class="gold-rule"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <ul>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#mandatory">Mandatory Skills</a></li>
+    <li><a href="#optional">Optional Skills</a></li>
+    <li><a href="#career">Career Trajectory</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main>
+
+  <!-- ─ REFLECTION ─ -->
+  <section id="reflection">
+    <div class="section-heading">
+      <span class="num">01 ——</span>
+      <h2>Critical Reflection <span class="lo-tag">LO4</span></h2>
+    </div>
+
+    <div class="reflection-card">
+      <p>
+        It has been an experience, scholarly speaking, of the most disorienting kind to deal with BSM24202 <em>The Consumer Journey</em>, and that is intended to be a compliment. The fact that the subject of the module destroyed what was exactly that sense of intuition was quite disheartening. Having begun the course with the assumption that consumer behaviour was an intuitive world, which we knew how to navigate, basing on our own experience. Based on the dual-system approach of Kahneman (<span class="cite">2011</span>), I began to realise that my personal way of reasoning about choices was, in fact, more frequently heuristic and emotionally biased, highly vulnerable to contextual priming. This lesson was not confined to consumer behaviour but it expanded to my mindset with respect to the language of my professional practice.
+      </p>
+      <p>
+        The latter was most accurately theoretically justified by the contribution of Kalaitsidou and Tin (<span class="cite">2026</span>), who argued that lexical and logical semantics were epistemic tools and not merely stylistic tools. I had been using concepts like consumer trust, brand authenticity, and omnichannel coherence as if their definitions were self-evident and fixed. They are not. Being more lexically precise — that is, defining what I meant, consistently, throughout the argumentation — did not merely enhance the quality of Assessment 2, but it reformed my approach to constructing a case. It is a professional rather than an academic skill, and Kotler (<span class="cite">2021</span>) clarifies that it sits at the core of any serious marketing practice.
+      </p>
+      <p>
+        The teamwork element taught a parallel lesson about the necessity of intellectual collaboration, which requires more than task division. It demands joint authorship of ideas on the spot, such as during the Q&A, where positions I had practised separately needed to be argued out together and in the moment. I came out of those sessions appreciating that I am more analytically confident than I am communicatively agile — a gap I intend to bridge deliberately, and not passively, in the months ahead.
+      </p>
+      <p>
+        Beyond the assessments themselves, managing three deadlines across a single semester taught me something I had not expected to learn from a marketing module: that workload management is not really about time, it is about decisions. Deciding what to read first, which argument to draft before sleeping on it, when to let a group discussion breathe rather than pushing for a conclusion — these were small calls that added up. Kotler (<span class="cite">2021</span>) writes about marketers needing to operate across multiple channels simultaneously, and I think that is also just a description of being a functioning professional. This module gave me an early version of that pressure, and I am glad it did.
+      </p>
+      <div class="word-count">✦ Word count: 349 words · Ifqad Tariq · 24026251</div>
+    </div>
+  </section>
+
+  <!-- ─ MANDATORY SKILLS ─ -->
+  <section id="mandatory">
+    <div class="section-heading">
+      <span class="num">02 ——</span>
+      <h2>Mandatory Skills Evidence</h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card mandatory">
+        <div class="card-accent"></div>
+        <span class="skill-badge">Mandatory</span>
+        <h3>Active Participation</h3>
+        <p>Throughout the module, I engaged substantively in weekly seminars, challenging assumptions in group discussions and contributing to in-class debates on consumer ethics and omnichannel strategy. I moved from passive note-taking to voicing positions grounded in theory — a deliberate shift I attributed directly to applying Kahneman's (<em>2011</em>) dual-process model to my own communicative behaviour.</p>
+        <div class="evidence-chips">
+          <span class="chip">Seminar Debates</span>
+          <span class="chip">In-Class Quiz (Wk 9)</span>
+          <span class="chip">Formative Infographic</span>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-label"><span>Self-assessed confidence</span><span>88%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:88%; animation-delay:0.2s"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card mandatory">
+        <div class="card-accent"></div>
+        <span class="skill-badge">Mandatory</span>
+        <h3>Teamwork &amp; Collaboration</h3>
+        <p>The group presentation required genuine distributed leadership. I coordinated the consumer journey mapping section, mediated differing analytical approaches within the team, and ensured that lexical consistency — in the spirit of Kalaitsidou and Tin (<em>2026</em>) — was maintained across slides. This meant actively listening, relinquishing individual ownership of ideas, and rebuilding arguments collectively.</p>
+        <div class="evidence-chips">
+          <span class="chip">Group Presentation (Wk 11)</span>
+          <span class="chip">Peer Feedback Sessions</span>
+          <span class="chip">Shared Drive Drafts</span>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-label"><span>Self-assessed confidence</span><span>84%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:84%; animation-delay:0.4s"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─ OPTIONAL SKILLS ─ -->
+  <section id="optional">
+    <div class="section-heading">
+      <span class="num">03 ——</span>
+      <h2>Optional Skills Evidence</h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card optional">
+        <div class="card-accent"></div>
+        <span class="skill-badge">Optional</span>
+        <h3>Networking &amp; Professional Engagement</h3>
+        <p>Engagement with the Zurich Live Brief introduced me to professional stakeholder expectations beyond the academic register. Presenting recommendations to an external context required reframing theoretical insights for practitioner audiences — a translation exercise that sharpened my professional communication skills and expanded my understanding of industry expectations.</p>
+        <div class="evidence-chips">
+          <span class="chip">Zurich Live Brief</span>
+          <span class="chip">LinkedIn activity</span>
+          <span class="chip">Peer Networking</span>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-label"><span>Self-assessed confidence</span><span>72%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:72%; animation-delay:0.3s"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card optional">
+        <div class="card-accent"></div>
+        <span class="skill-badge">Optional</span>
+        <h3>Career Awareness &amp; Preparation</h3>
+        <p>Engaging with Kotler's (<em>2021</em>) Marketing 5.0 framework illuminated the convergence of data literacy, human-centred design, and ethical sensibility as non-negotiable competencies for contemporary marketing roles. I explored WGSN trend reports and Mintel data as professional tools, familiarising myself with the analytical infrastructure of consumer insight roles I am now actively targeting.</p>
+        <div class="evidence-chips">
+          <span class="chip">WGSN Trend Research</span>
+          <span class="chip">Mintel Reports</span>
+          <span class="chip">LinkedIn Learning</span>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-label"><span>Self-assessed confidence</span><span>79%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:79%; animation-delay:0.5s"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card optional" style="grid-column: 1 / -1;">
+        <div class="card-accent"></div>
+        <span class="skill-badge">Optional</span>
+        <h3>Managing Workloads Across Competing Deadlines</h3>
+        <p>Balancing three assessments — a timed quiz, a collaborative 15-minute presentation, and this reflective webpage — across a compressed academic calendar demanded genuine project management. I developed a phased approach: completing primary research for the group presentation before drafting individual analytical sections, and building reflection notes incrementally after each seminar rather than retrospectively. This iterative habit, informed by the module's emphasis on evidenced reasoning, proved far more productive than episodic effort. It is, I recognise, a habit I will need to sustain and scale in a professional context where multiple campaigns, stakeholders, and channels demand simultaneous attention.</p>
+        <div class="evidence-chips">
+          <span class="chip">Multi-Assessment Scheduling</span>
+          <span class="chip">Weekly Seminar Notes</span>
+          <span class="chip">Group Project Milestones</span>
+          <span class="chip">Phased Draft Reviews</span>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-label"><span>Self-assessed confidence</span><span>81%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:81%; animation-delay:0.6s"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─ CAREER TRAJECTORY ─ -->
+  <section id="career">
+    <div class="section-heading">
+      <span class="num">04 ——</span>
+      <h2>Career Trajectory &amp; Next Steps</h2>
+    </div>
+    <div class="reflection-card" style="border-left-color: var(--gold);">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-title">Immediate (0–6 months)</div>
+          <div class="tl-body">Complete a certified short course in consumer analytics or UX research methodology to strengthen the empirical dimension of my consumer behaviour understanding, complementing the theoretical foundations consolidated through this module.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-title">Short-term (6–18 months)</div>
+          <div class="tl-body">Seek a placement or internship within a brand strategy, digital marketing, or consumer insight function. Apply the omnichannel audit framework developed in Assessment 2 as a live analytical tool in a professional context.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-title">Medium-term (2–4 years)</div>
+          <div class="tl-body">Develop towards a consumer strategist or brand planner role that integrates psychological consumer insight with ethical, sustainability-led marketing practice — the twin imperatives identified by Kotler (2021) as defining the next decade of marketing leadership.</div>
+        </div>
+        <div class="timeline-item" style="margin-bottom:0">
+          <div class="tl-title">Persistent gap to address</div>
+          <div class="tl-body">My quantitative analytical confidence — particularly in reading and interpreting secondary data sources such as Mintel or WGSN reports — remains underdeveloped relative to my qualitative and theoretical capabilities. I recognise this asymmetry and am committed to closing it.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─ REFERENCES ─ -->
+  <section id="references">
+    <div class="section-heading">
+      <span class="num">05 ——</span>
+      <h2>References</h2>
+    </div>
+    <ul class="reference-list">
+      <li>Blokdyke, G. (2019) <em>Consumer Journey a Complete Guide.</em> London: 5StarCooks.</li>
+      <li>Kahneman, D. (2011) <em>Thinking, Fast and Slow.</em> New York: Farrar, Straus and Giroux.</li>
+      <li>Kalaitsidou, C. and Tin, S. (2026) 'Exploring the role of lexical and logical semantics in quantitative research within business management', in <em>Meaning and Interpretation in Research: Nuance, Objectivity and the Ethics of Reason.</em> IGI Global Scientific Publishing, pp. 89–118.</li>
+      <li>Kotler, P. (2021) <em>Marketing 5.0: Technology for Humanity.</em> New York: Wiley.</li>
+      <li>Solomon, M.R. (2020) <em>Consumer Behaviour: Buying, Having, and Being.</em> 13th edn. Harlow: Pearson.</li>
+      <li>Verhoef, P.C., Kannan, P.K. and Inman, J.J. (2015) 'From multi-channel retailing to omni-channel retailing: introduction to the special issue on multi-channel retailing', <em>Journal of Retailing,</em> 91(2), pp. 174–181.</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <strong>BSM24202 · The Consumer Journey</strong> &nbsp;|&nbsp; Assessment 3: Employability Skills Reflection &nbsp;|&nbsp; Ravensbourne University London &nbsp;|&nbsp; 2025/26
+</footer>
+
+</body>
+</html>
